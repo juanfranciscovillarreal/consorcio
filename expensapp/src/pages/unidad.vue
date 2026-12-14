@@ -65,9 +65,8 @@
                             <v-combobox 
                                 v-model="formModel.propietario" 
                                 :items="propietarios" 
-                                :item-title="apellido_nombre"
+                                item-title="apellido_nombre"
                                 item-value="id" 
-                                return-object 
                                 label="Propietario" 
                             />                                   
                         </v-col>
@@ -113,10 +112,9 @@ import { useIndexedDB } from '@/composables/indexedDb'
 import { useReglas } from "@/composables/reglas";
 
 const { rules } = useReglas();
-const { isLoading, saveItem, deleteItem, getAll } = useIndexedDB('MiAppDB')
+const { saveItem, deleteItem, getAll } = useIndexedDB('MiAppDB')
 
 const datos = ref([])
-const propietario = ref(null)
 const propietarios = ref([])
 const form = ref()
 const formModel = ref(createNewRecord())
@@ -128,23 +126,13 @@ const headers = [
     { title: 'Piso', key: 'piso', align: 'start' },
     { title: 'Depto.', key: 'depto', align: 'start' },
     { title: 'Porcentaje', key: 'porcentaje', align: 'start' },
-    {
-        title: 'Propietario',
-        key: 'propietario',
-        align: 'start',
-        //value: item => `${item.propietario.nombre} ${item.propietario.apellido}`,
-        value: 'apellido_nombre'
-    },
+    { title: 'Propietario', key: 'propietario.apellido_nombre', align: 'start' },
     { title: '', key: 'actions', align: 'end', sortable: false },
 ]
 
 onMounted(() => {
     reset()
 })
-
-// function getApellidoNombre(model){
-//     return `${model.apellido}, ${model.nombre}`;
-// }
 
 function createNewRecord() {
     return {
@@ -168,8 +156,7 @@ function edit(id) {
         piso: found.piso,
         depto: found.depto,
         porcentaje: found.porcentaje,
-        //propietario: found.propietario.apellido + ', ' + found.propietario.nombre,
-        propietario: apellido_nombre
+        propietario: found.propietario
     }
 
     dialog.value = true
@@ -206,10 +193,12 @@ const save = async () => {
             piso: formModel.value.piso,
             depto: formModel.value.depto,
             porcentaje: formModel.value.porcentaje,
-            // propietario: { id: formModel.value.propietario.id, 
-            //                  nombre: formModel.value.propietario.nombre,
-            //                 apellido: formModel.value.propietario.apellido }
-            propietario: formModel.value.apellido_nombre
+            propietario: {
+                id: formModel.value.propietario.id,
+                nombre: formModel.value.propietario.nombre,
+                apellido: formModel.value.propietario.apellido,
+                apellido_nombre: `${formModel.value.propietario.apellido}, ${formModel.value.propietario.nombre}`
+            }
         }
     )
 
@@ -221,8 +210,9 @@ const reset = async () => {
     dialog.value = false
     formModel.value = createNewRecord()
 
-    propietarios.value = await getAll('Propietario');
+    propietarios.value = await getAll('Propietario');  
     datos.value = await getAll('Unidad');
-}
 
+   // console.log('datos.value: ', JSON.stringify(datos.value))
+}
 </script>

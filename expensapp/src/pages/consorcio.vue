@@ -124,7 +124,7 @@ import { useIndexedDB } from '@/composables/indexedDb'
 import { useReglas } from "@/composables/reglas";
 
 const { rules } = useReglas();
-const { isLoading, saveItem, deleteItem, getAll } = useIndexedDB('MiAppDB')
+const { saveItem, deleteItem, getAll } = useIndexedDB('MiAppDB')
 
 const datos = ref([])
 const administrador = ref(null)

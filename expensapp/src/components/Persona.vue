@@ -89,7 +89,7 @@
 import { ref, shallowRef, onMounted, toRef, watch } from 'vue';
 import { useIndexedDB } from '@/composables/indexedDb'
 
-const { isLoading, saveItem, deleteItem } = useIndexedDB('MiAppDB')
+const { saveItem, deleteItem } = useIndexedDB('MiAppDB')
 const nuevaTarea = ref('')
 
 // Composables

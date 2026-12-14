@@ -2,7 +2,6 @@ import { ref, onMounted } from 'vue'
 import { openDB } from 'idb'
 
 export function useIndexedDB(dbName, version = 2) {
-  const isLoading = ref(false)
   const error = ref(null)
 
   // Inicializa o abre la base de datos
@@ -33,7 +32,6 @@ export function useIndexedDB(dbName, version = 2) {
 
   // Obtener todos los registros
   const getAll = async (storeName) => {
-    isLoading.value = true
     error.value = null
     try {
       const db = await initDB()
@@ -41,7 +39,6 @@ export function useIndexedDB(dbName, version = 2) {
     } catch (err) {
       error.value = err.message
     } finally {
-      isLoading.value = false
     }
   }
 
@@ -73,7 +70,6 @@ export function useIndexedDB(dbName, version = 2) {
   //onMounted(getAll)
 
   return {
-    isLoading,
     error,
     getAll,
     saveItem,
