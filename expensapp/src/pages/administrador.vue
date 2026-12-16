@@ -4,7 +4,7 @@
             <template v-slot:top>
                 <v-toolbar flat>
                     <v-toolbar-title>
-                        <v-icon color="medium-emphasis" icon="mdi-home-account" size="x-small" start></v-icon>
+                        <v-icon color="medium-emphasis" icon="mdi-account-tie" size="x-small" start></v-icon>
                         Administrador
                     </v-toolbar-title>
 

@@ -4,7 +4,7 @@
             <template v-slot:top>
                 <v-toolbar flat>
                     <v-toolbar-title>
-                        <v-icon color="medium-emphasis" icon="mdi-home-account" size="x-small" start></v-icon>
+                        <v-icon color="medium-emphasis" icon="mdi-office-building" size="x-small" start></v-icon>
                         Consorcio
                     </v-toolbar-title>
 

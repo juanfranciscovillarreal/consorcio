@@ -4,7 +4,7 @@
             <template v-slot:top>
                 <v-toolbar flat>
                     <v-toolbar-title>
-                        <v-icon color="medium-emphasis" icon="mdi-home-account" size="x-small" start></v-icon>
+                        <v-icon color="medium-emphasis" icon="mdi-truck" size="x-small" start></v-icon>
                         Proveedor
                     </v-toolbar-title>
 
