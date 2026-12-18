@@ -49,6 +49,10 @@ const links = ref([
   ["Proveedor", "mdi-truck", `/Proveedor`],
   ["Consorcio", "mdi-office-building", `/Consorcio`],
   ["Unidades", "mdi-key", `/Unidad`],
+  ["Expensas", "mdi-receipt-text", `/Expensa`],
+  ["Liquidaciones", "mdi-file-document-edit", `/Liquidacion`],
+  ["Rubros", "mdi-format-list-bulleted", `/Rubro`],
+  ["Conceptos", "mdi-format-list-text", `/Concepto`],
   // ["Configuracion", "mdi-cog", "/Configuracion"],
 ])
 
